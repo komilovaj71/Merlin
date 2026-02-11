@@ -1,0 +1,259 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f5f5;
+    font-family: sans-serif;
+}
+
+/* --- NAVBAR STYLES --- */
+.navbar-custom {
+    background-color: black;
+    color: white;
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1000;
+}
+
+#logo {
+    width: 80px;
+    height: auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px; /* Elementlar orasidagi masofa */
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #ccc;
+}
+
+/* Burger Button (Desktopda ko'rinmaydi) */
+.burger-btn {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.burger-btn span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    display: block;
+}
+
+/* --- CAROUSEL & IMAGES --- */
+.carousel-img {
+    height: 750px;
+    object-fit: cover; /* Rasmni cho'zilib ketishdan saqlaydi */
+}
+
+h1 {
+    font-weight: bold;
+}
+
+/* --- CARD STYLES --- */
+.movie-card {
+    width: 18rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+}
+
+.custom-control {
+    width: 5%;
+}
+
+/* --- RESPONSIVE (MEDIA QUERIES) --- */
+
+@media screen and (max-width: 992px) {
+    /* Planshet va undan kichik ekranlar uchun */
+    .carousel-img {
+        height: 500px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* 1. Navbar o'zgarishi */
+    .navbar-custom {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 20px;
+    }
+
+    .nav-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .burger-btn {
+        display: flex; /* Burgerni ko'rsatish */
+    }
+
+    /* Menyu yashirin bo'ladi, 'show' klassi qo'shilganda chiqadi */
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        padding-top: 20px;
+        gap: 15px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    /* 2. Rasm va matnlar */
+    .carousel-img {
+        height: 300px; /* Mobil uchun balandlikni kamaytirish */
+    }
+
+    .carousel-caption h1 {
+        font-size: 1.5rem;
+    }
+
+    .carousel-caption p {
+        font-size: 0.9rem;
+    }
+    
+    /* 3. Kartalar */
+    .movie-card {
+        width: 100%; /* Karta ekranni to'liq egallaydi */
+        max-width: 300px;
+    }
+}
+
+/* --- MOVIE SLIDER STYLES --- */
+
+.movie-slider-wrapper {
+    position: relative;
+    width: 100%;
+    padding: 20px 0;
+}
+
+/* Scroll konteyner */
+.movie-scroll-container {
+    display: flex;
+    overflow-x: auto; /* Gorizontal scroll */
+    gap: 20px; /* Kartalar orasidagi masofa */
+    padding: 10px 40px; /* Yonlardan joy */
+    scroll-behavior: smooth; /* Silliq siljish */
+    
+    /* Scrollbar ni yashirish uchun */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+/* Chrome, Safari va Opera uchun scrollbarni yashirish */
+.movie-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Kartalar o'lchami */
+.movie-card-item {
+    min-width: 250px; /* Har bir kartaning minimal eni */
+    max-width: 250px;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effekti (sichqoncha borganda kattalashish) */
+.movie-card-item:hover {
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.card {
+    border: none;
+    background: transparent;
+}
+
+.card-img-top {
+    border-radius: 10px;
+    height: 375px; /* Rasmlarning bo'yi bir xil bo'lishi uchun */
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-body h5 {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Tugmalar (Chap va O'ng) */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    z-index: 20;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+}
+
+.slider-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.left-btn {
+    left: 10px;
+}
+
+.right-btn {
+    right: 10px;
+}
+
+/* --- RESPONSIVE --- */
+@media screen and (max-width: 768px) {
+    .movie-card-item {
+        min-width: 160px; /* Telefonda kartalar kichikroq bo'ladi */
+        max-width: 160px;
+    }
+    
+    .card-img-top {
+        height: 240px;
+    }
+    
+    /* Telefonda tugmalarni yashirish mumkin, chunki barmoq bilan suriladi */
+    .slider-btn {
+        display: none;
+    }
+}
